@@ -1,97 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Planner</title>
-    <style>
-        body {
-            background-color: #0a0e27;
-            color: #39FF14;
-            font-family: Arial, sans-serif;
-        }
-        h1 {
-            text-align: center;
-            margin-top: 20px;
-        }
-        nav {
-            background-color: #00D9FF;
-            padding: 10px;
-        }
-        nav ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        nav ul li {
-            display: inline;
-            margin-right: 20px;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgb(0,0,0);
-            background-color: rgba(0,0,0,0.4);
-            padding-top: 60px;
-        }
-        .modal-content {
-            background-color: #fefefe;
-            margin: 5% auto;
-            padding: 20px;
-            border: 1px solid #888;
-            width: 80%;
-        }
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        .close:hover,
-        .close:focus {
-            color: red;
-            text-decoration: none;
-            cursor: pointer;
-        }
-    </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Neon Planner</title>
+<style>
+:root{--bg:#080b22;--panel:#111735;--panel2:#171e45;--cyan:#00d9ff;--green:#39ff14;--muted:#aab3d2;--red:#ff5470}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top right,#17215c 0,#080b22 42%);color:#f4f7ff;font-family:Inter,system-ui,Arial,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px 4%;border-bottom:1px solid #273060;background:#080b22dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}h1{margin:0;color:var(--green);font-size:1.35rem;letter-spacing:.08em}nav{display:flex;gap:8px}nav a{color:#071021;text-decoration:none;background:var(--cyan);padding:9px 13px;border-radius:8px;font-weight:700;font-size:.9rem}main{display:grid;grid-template-columns:330px 1fr;gap:22px;max-width:1400px;margin:auto;padding:28px 4%}.panel{background:linear-gradient(145deg,#151c40,#0e1430);border:1px solid #293363;border-radius:16px;padding:20px;box-shadow:0 14px 40px #0003}.panel h2{color:var(--green);margin:0 0 18px}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:6px}.field input,.field textarea,.field select,.search,.sort{width:100%;border:1px solid #344078;border-radius:8px;background:#090e29;color:#fff;padding:10px;font:inherit}.field textarea{resize:vertical}.btn{border:0;border-radius:8px;background:var(--cyan);color:#031322;padding:10px 14px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.18)}.ghost{background:transparent;color:var(--cyan);border:1px solid #315d8a}.danger{color:var(--red);border-color:#7b3043}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin-right:auto;margin-bottom:0}.search{max-width:250px}.sort{width:auto}.stats{color:var(--muted);font-size:.85rem;margin-bottom:16px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.filter{cursor:pointer;border:1px solid #344078;background:#10183a;color:var(--muted);border-radius:20px;padding:7px 10px}.filter.active{border-color:var(--green);color:var(--green)}#taskList{display:grid;gap:12px}.task{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;background:#0c1230;border:1px solid #28335f;border-left:4px solid var(--cyan);border-radius:11px;padding:15px}.task.high{border-left-color:var(--red)}.task.done{opacity:.6}.task-main{display:flex;gap:12px;min-width:0}.check{flex:0 0 22px;height:22px;border:2px solid var(--green);border-radius:6px;cursor:pointer;text-align:center;color:#001;background:transparent}.check.checked{background:var(--green)}.task-title{font-weight:800;word-break:break-word}.done .task-title{text-decoration:line-through}.description{color:var(--muted);font-size:.88rem;margin:5px 0}.meta{color:var(--muted);font-size:.75rem;display:flex;gap:8px;flex-wrap:wrap}.tag,.priority{background:#1b2756;padding:3px 7px;border-radius:10px}.priority.high{color:var(--red)}.overdue{color:var(--red)}.actions{display:flex;gap:6px;flex-shrink:0}.actions button{padding:7px 9px;font-size:.78rem}.empty{text-align:center;color:var(--muted);padding:45px 10px;border:1px dashed #344078;border-radius:10px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(620px,100%);background:#111735;border:1px solid #38477e;border-radius:15px;padding:22px}.modal-box h2{color:var(--green);margin-top:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}@media(max-width:850px){main{grid-template-columns:1fr;padding:18px 4%}header{padding:15px 4%}nav a{padding:7px 8px;font-size:.75rem}.toolbar{align-items:stretch}.search{max-width:none}.sort{width:100%}}@media(max-width:520px){nav{display:none}.task{flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+</style></head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Tasks</a></li>
-            <li><a href="#">Calendar</a></li>
-            <li><a href="#">Settings</a></li>
-        </ul>
-    </nav>
-    <h1>Welcome to Neon Planner</h1>
-    <button id="myBtn">Open Modal</button>
-    <div id="myModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <p>This is a modal window.</p>
-        </div>
-    </div>
-    <script>
-        var modal = document.getElementById('myModal');
-        var btn = document.getElementById('myBtn');
-        var span = document.getElementsByClassName('close')[0];
-        btn.onclick = function() {
-            modal.style.display = 'block';
-        }
-        span.onclick = function() {
-            modal.style.display = 'none';
-        }
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = 'none';
-            }
-        }
-    </script>
-</body>
-</html>
+<header><h1>⚡ NEON PLANNER</h1><nav><a href="#tasks">Tasks</a><a href="#new">New task</a></nav></header>
+<main>
+<section class="panel" id="new"><h2>Create a task</h2><form id="taskForm"><div class="field"><label for="title">Title *</label><input id="title" required placeholder="What needs to get done?"></div><div class="field"><label for="desc">Description</label><textarea id="desc" rows="3" placeholder="Add useful details..."></textarea></div><div class="field"><label for="due">Due date</label><input id="due" type="date"></div><div class="field"><label for="priority">Priority</label><select id="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div><div class="field"><label for="tags">Tags</label><input id="tags" placeholder="work, personal, errands"></div><button class="btn" type="submit">＋ Add task</button></form><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="today">Today</button><button class="filter" data-filter="overdue">Overdue</button><button class="filter" data-filter="completed">Completed</button><button class="filter" data-filter="high">High priority</button></div></section>
+<section class="panel" id="tasks"><div class="toolbar"><h2>My tasks</h2><input class="search" id="search" placeholder="Search tasks..."><select class="sort" id="sort"><option value="created">Newest first</option><option value="due">Due soonest</option><option value="priority">Priority</option><option value="title">Title A–Z</option></select></div><div class="stats" id="stats"></div><div id="taskList"></div></section>
+</main>
+<div class="modal" id="modal"><div class="modal-box"><h2>Edit task</h2><form id="editForm"><input id="editId" type="hidden"><div class="field"><label for="editTitle">Title *</label><input id="editTitle" required></div><div class="field"><label for="editDesc">Description</label><textarea id="editDesc" rows="3"></textarea></div><div class="field"><label for="editDue">Due date</label><input id="editDue" type="date"></div><div class="field"><label for="editPriority">Priority</label><select id="editPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div><div class="field"><label for="editTags">Tags</label><input id="editTags"></div><div class="modal-actions"><button type="button" class="btn ghost" id="cancelEdit">Cancel</button><button class="btn" type="submit">Save changes</button></div></form></div></div>
+<footer>Your tasks are saved automatically in this browser • Press <b>N</b> to create a task</footer>
+<script>
+const KEY='neon-planner.tasks.v2';let tasks=load(),activeFilter='all';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}}function save(){localStorage.setItem(KEY,JSON.stringify(tasks))}function id(){return crypto.randomUUID?crypto.randomUUID():Date.now()+Math.random()}function $(x){return document.querySelector(x)}function dateOnly(v){return v?new Date(v+'T00:00:00'):null}function today(){return new Date().toISOString().slice(0,10)}
+function visible(){let q=$('#search').value.toLowerCase().trim(),a=tasks.filter(t=>{let ok=activeFilter==='all'||(activeFilter==='completed'&&t.done)||(activeFilter==='high'&&t.priority==='high')||(activeFilter==='today'&&t.due===today())||(activeFilter==='overdue'&&t.due&&t.due<today()&&!t.done);return ok&&(!q||[t.title,t.desc,t.tags].join(' ').toLowerCase().includes(q))});let s=$('#sort').value;return a.sort((x,y)=>s==='due'?(x.due||'9999').localeCompare(y.due||'9999'):s==='priority'?({high:0,medium:1,low:2}[x.priority]-({high:0,medium:1,low:2}[y.priority])):s==='title'?x.title.localeCompare(y.title):y.created-x.created)}
+function render(){let list=$('#taskList'),a=visible();list.innerHTML='';if(!a.length){list.innerHTML='<div class="empty">No tasks match this view.<br><small>Add a task or change your filters.</small></div>'}a.forEach(t=>{let e=document.createElement('article');e.className='task '+(t.priority==='high'?'high ':'')+(t.done?'done':'');let due=t.due?new Date(t.due+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No due date';let overdue=t.due&&t.due<today()&&!t.done;e.innerHTML='<div class="task-main"><button class="check '+(t.done?'checked':'')+'" aria-label="Toggle complete">'+(t.done?'✓':'')+'</button><div><div class="task-title"></div><div class="description"></div><div class="meta"><span class="priority '+t.priority+'">'+t.priority+' priority</span><span class="'+(overdue?'overdue':'')+'">📅 '+due+(overdue?' · overdue':'')+'</span><span class="tag-list"></span></div></div></div><div class="actions"><button class="btn ghost edit">Edit</button><button class="btn ghost danger delete">Delete</button></div>';e.querySelector('.task-title').textContent=t.title;e.querySelector('.description').textContent=t.desc||'';e.querySelector('.tag-list').textContent=t.tags?'🏷 '+t.tags:'';e.querySelector('.check').onclick=()=>{t.done=!t.done;save();render()};e.querySelector('.edit').onclick=()=>openEdit(t);e.querySelector('.delete').onclick=()=>{if(confirm('Delete this task?')){tasks=tasks.filter(x=>x.id!==t.id);save();render()}};list.appendChild(e)});let done=tasks.filter(t=>t.done).length;$('#stats').textContent=tasks.length+' total · '+done+' completed · '+(tasks.length-done)+' remaining'}
+function formValues(prefix=''){return{title:$('#'+prefix+'title').value.trim(),desc:$('#'+prefix+'desc').value.trim(),due:$('#'+prefix+'due').value||'',priority:$('#'+prefix+'priority').value,tags:$('#'+prefix+'tags').value.split(',').map(x=>x.trim()).filter(Boolean).join(', ')}}
+$('#taskForm').onsubmit=e=>{e.preventDefault();let v=formValues();if(!v.title)return;tasks.push({...v,id:id(),created:Date.now(),done:false});save();e.target.reset();render();$('#title').focus()};
+function openEdit(t){$('#editId').value=t.id;['title','desc','due','priority','tags'].forEach(k=>$('#edit'+k[0].toUpperCase()+k.slice(1)).value=t[k]||'');$('#modal').classList.add('open');$('#editTitle').focus()}function closeEdit(){$('#modal').classList.remove('open')}
+$('#editForm').onsubmit=e=>{e.preventDefault();let t=tasks.find(x=>x.id===$('#editId').value),v=formValues('edit');if(t)Object.assign(t,v);save();closeEdit();render()};$('#cancelEdit').onclick=closeEdit;$('#modal').onclick=e=>{if(e.target.id==='modal')closeEdit()};$('#search').oninput=render;$('#sort').onchange=render;document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});window.onkeydown=e=>{if(e.key.toLowerCase()==='n'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();$('#title').focus()}if(e.key==='Escape')closeEdit()};render();
+</script></body></html>
